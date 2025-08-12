@@ -1,0 +1,80 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 shadow-sm" style="height: 70px;">
+  <a class="navbar-brand fw-bold" routerLink="/">Lamplux</a>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <!-- Thanh tìm kiếm -->
+    <form class="d-flex ms-auto me-3" (submit)="searchProducts()">
+      <input
+        class="form-control me-2"
+        type="search"
+        placeholder="Tìm sản phẩm..."
+        aria-label="Search"
+        [(ngModel)]="searchTerm"
+        name="searchTerm"
+      />
+      <button class="btn btn-outline-light" type="submit">Tìm</button>
+    </form>
+
+    <ul class="navbar-nav gap-2">
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Trang chủ
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/product" routerLinkActive="active">Sản phẩm</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/about" routerLinkActive="active">Giới thiệu</a>
+      </li>
+
+      <!-- Nếu đã đăng nhập -->
+      <li class="nav-item dropdown" *ngIf="username">
+        <button
+          class="nav-link dropdown-toggle btn btn-link text-white text-decoration-none"
+          id="userDropdown"
+          aria-expanded="false"
+          data-bs-toggle="dropdown"
+          type="button"
+        >
+          Xin chào, {{ username }}
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+          <li><button class="dropdown-item text-danger" (click)="logout()">Đăng xuất</button></li>
+        </ul>
+      </li>
+
+      <!-- Nếu chưa đăng nhập -->
+      <li class="nav-item" *ngIf="!username">
+        <a class="nav-link" routerLink="/login" routerLinkActive="active">Đăng nhập</a>
+      </li>
+      <li class="nav-item" *ngIf="!username">
+        <a class="nav-link" routerLink="/register" routerLinkActive="active">Đăng ký</a>
+      </li>
+      <li class="nav-item" *ngIf="role === 1">
+  <a class="nav-link" routerLink="/admin" routerLinkActive="active">
+    Quản trị
+  </a>
+</li>
+
+      <li class="nav-item">
+  <a class="nav-link position-relative" routerLink="/cart" routerLinkActive="active">
+    🛒 Giỏ hàng
+    <span
+      *ngIf="cartCount > 0"
+      class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+      style="font-size: 0.75rem;"
+    >
+      {{ cartCount }}
+    </span>
+  </a>
+</li>
+
+    </ul>
+  </div>
+</nav>

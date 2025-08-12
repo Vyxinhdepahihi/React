@@ -1,0 +1,98 @@
+.container {
+  background: #fff;
+  color: #000;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 1100px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Tiêu đề */
+.container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Ô tìm kiếm */
+.search-sort {
+  margin-bottom: 15px;
+}
+.search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+/* Form sản phẩm */
+.product-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.product-form div {
+  display: flex;
+  flex-direction: column;
+}
+.product-form label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+.product-form input {
+  padding: 8px;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+/* Nút bấm */
+button {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+button:hover {
+  background-color: #333;
+}
+button[type="button"] {
+  background-color: #f6f6f6;
+}
+button[type="button"]:hover {
+  background-color: #555;
+}
+
+/* Bảng dữ liệu */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+table th,
+table td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: center;
+}
+table th {
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+}
+table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+table tbody tr:hover {
+  background-color: #eaeaea;
+}
+
+/* Ảnh sản phẩm */
+table img {
+  border-radius: 4px;
+}
+

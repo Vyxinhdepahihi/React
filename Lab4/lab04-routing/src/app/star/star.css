@@ -1,0 +1,16 @@
+.crop {
+  overflow: hidden;
+  cursor: pointer;
+  height: 20px;
+  margin: auto;
+}
+
+.crop:hover {
+  opacity: 0.8;
+}
+
+.crop span.fa-star {
+  color: #f1c40f;
+  font-size: 20px;
+  margin-right: 2px;
+}

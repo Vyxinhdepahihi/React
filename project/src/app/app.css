@@ -1,0 +1,46 @@
+/* Thanh navbar cơ bản */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1f1f1f;
+  padding: 10px 20px;
+  color: white;
+}
+
+/* Logo hoặc tên app */
+.brand {
+  color: white;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* Danh sách link nằm ngang */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px; /* khoảng cách giữa các link */
+  margin: 0;
+  padding: 0;
+}
+
+/* Style từng link */
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+/* Hover */
+.nav-links a:hover {
+  background-color: #333;
+}
+
+/* Khi active route */
+.nav-links a.active {
+  background-color: #555;
+  font-weight: bold;
+}

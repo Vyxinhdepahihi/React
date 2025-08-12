@@ -1,0 +1,67 @@
+<div class="register-container">
+  <h2>Đăng ký tài khoản</h2>
+  <form (ngSubmit)="onRegister()" novalidate>
+    <div class="form-group">
+      <label for="username">Tên đăng nhập</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        [(ngModel)]="username"
+        #usernameModel="ngModel"
+        (ngModelChange)="validateField('username')"
+        required
+        minlength="3"
+        pattern="[A-Za-z0-9_]+"
+        [ngClass]="{'input-error': errors.username || (usernameModel.invalid && (usernameModel.dirty || usernameModel.touched))}"
+      />
+      <small class="error" *ngIf="errors.username">{{ errors.username }}</small>
+      <small class="error" *ngIf="!errors.username && usernameModel.invalid && (usernameModel.dirty || usernameModel.touched)">
+        <span *ngIf="usernameModel.errors?.['required']">Vui lòng nhập tên đăng nhập</span>
+        <span *ngIf="usernameModel.errors?.['minlength']">Tối thiểu 3 ký tự</span>
+        <span *ngIf="usernameModel.errors?.['pattern']">Chỉ dùng chữ, số, gạch dưới</span>
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        #emailModel="ngModel"
+        (ngModelChange)="validateField('email')"
+        required
+        [ngClass]="{'input-error': errors.email || (emailModel.invalid && (emailModel.dirty || emailModel.touched))}"
+      />
+      <small class="error" *ngIf="errors.email">{{ errors.email }}</small>
+      <small class="error" *ngIf="!errors.email && emailModel.invalid && (emailModel.dirty || emailModel.touched)">
+        <span *ngIf="emailModel.errors?.['required']">Vui lòng nhập email</span>
+        <span *ngIf="emailModel.errors?.['email']">Email không hợp lệ</span>
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Mật khẩu</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        #passwordModel="ngModel"
+        (ngModelChange)="validateField('password')"
+        required
+        minlength="6"
+        [ngClass]="{'input-error': errors.password || (passwordModel.invalid && (passwordModel.dirty || passwordModel.touched))}"
+      />
+      <small class="error" *ngIf="errors.password">{{ errors.password }}</small>
+      <small class="error" *ngIf="!errors.password && passwordModel.invalid && (passwordModel.dirty || passwordModel.touched)">
+        <span *ngIf="passwordModel.errors?.['required']">Vui lòng nhập mật khẩu</span>
+        <span *ngIf="passwordModel.errors?.['minlength']">Tối thiểu 6 ký tự</span>
+      </small>
+    </div>
+
+    <button type="submit" class="btn-submit">Đăng ký</button>
+  </form>
+</div>

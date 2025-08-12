@@ -1,0 +1,35 @@
+<div class="card">
+  <div class="card-header">
+    <h4>Danh sách sản phẩm</h4>
+  </div>
+  <div class="card-body">
+    <div class="row mb-2">
+      <label class="col-2">Filter:</label>
+      <input type="text" class="col-3" [(ngModel)]="listFilter" (input)="filter = listFilter">
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Code</th>
+          <th>Available</th>
+          <th>Price</th>
+          <th>5 Star Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filteredProducts">
+          <td><img [src]="p.imageUrl" width="50px" [title]="p.productName | uppercase" /></td>
+         <td>
+  <a [routerLink]="['/products', p.productId]">{{ p.productName }}</a>
+</td>
+          <td>{{p.productCode}}</td>
+          <td>{{p.releaseDate}}</td>
+          <td>{{p.price | currency:'USD'}}</td>
+          <td><app-star [rating]="p.starRating" (ratingClicked)="onRatingClicked($event)"></app-star></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

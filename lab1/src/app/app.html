@@ -1,0 +1,97 @@
+<style>
+  .student-card {
+    border: 1px solid red;
+    padding: 20px;
+    text-align: center;
+    max-width: 400px;
+    margin: auto;
+  }
+
+  .student-img {
+    max-width: 100%;
+    height: auto;
+  }
+  table img {
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+</style>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+/>
+
+
+<div class="container mt-5">
+  <div class="student-card">
+    <h4 class="mb-3">Thông tin sinh viên</h4>
+<img [src]="'assets/images/'+ student.hinhanh" alt="Ảnh sinh viên" class="student-img mb-3" />
+    <ul class="list-unstyled text-start">
+      <li><strong>Họ tên:</strong> {{ student.hoten }}</li>
+      <li><strong>Ngày sinh:</strong> {{ student.ngaysinh }}</li>
+      <li><strong>Giới tính:</strong> {{ student.gioitinh }}</li>
+      <li><strong>Điểm Trung Bình:</strong> {{ student.diemTB }}</li>
+      <p>Ảnh: {{ student.hinhanh }}</p>
+
+    </ul>
+  </div>
+</div>
+
+
+<div class="container mt-5">
+  <h4 class="text-center text-primary mb-4">Danh sách nhà khoa học</h4>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover shadow-sm rounded">
+      <thead class="table-dark text-center">
+        <tr>
+          <th>ID</th>
+          <th>First</th>
+          <th>Last</th>
+          <th>Năm sinh</th>
+          <th>Năm mất</th>
+        </tr>
+      </thead>
+      <tbody id="inventor" class="align-middle text-center bg-light">
+        <!-- dữ liệu render từ JS -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="container mt-5">
+  <h4 class="text-center text-primary mb-4">DANH SÁCH SẢN PHẨM</h4>
+
+  <table class="table table-bordered table-hover align-middle text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>Hình</th>
+        <th>Tên sản phẩm</th>
+        <th>Mã</th>
+        <th>Ngày ra mắt</th>
+        <th>Mô tả</th>
+        <th>Giá</th>
+        <th>Đánh giá ⭐</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>
+<img [src]="'../public/images/' + p.imageUrl" alt="{{ p.productName }}" width="80" />
+        </td>
+        <td>{{ p.productName }}</td>
+        <td>{{ p.productCode }}</td>
+        <td>{{ p.releaseDate }}</td>
+        <td>{{ p.description }}</td>
+        <td>{{ p.price }} đ</td>
+        <td>{{ p.starRating }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+

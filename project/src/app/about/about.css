@@ -1,0 +1,47 @@
+.about-hero {
+  background-image: url('/images/banner5.png') ;
+   background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  height: 400px; 
+  padding: 80px 20px;
+  color: white;
+}
+
+.about-hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+.about-content h2,
+.about-content h3,
+.about-content h4 {
+  color: #333;
+  font-weight: 600;
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  color: #555;
+}
+
+.about-content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.about-content ul li::before {
+  content: "✔ ";
+  color: #198754;
+  margin-right: 6px;
+}
+
+.img-fluid {
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}

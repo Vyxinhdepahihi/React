@@ -1,0 +1,73 @@
+<div class="container">
+  <h2>Quản lý sản phẩm</h2>
+
+  
+
+  <form (ngSubmit)="isEditing ? updateProduct() : addProduct()" #productForm="ngForm" class="product-form">
+    <div>
+      <label>Tên sản phẩm</label>
+      <input type="text" [(ngModel)]="model.name" name="name" required />
+    </div>
+
+    <div>
+      <label>Giá</label>
+      <input type="number" [(ngModel)]="model.price" name="price" required />
+    </div>
+
+    <div>
+      <label>URL hình ảnh</label>
+      <input type="text" [(ngModel)]="model.imageUrl" name="imageUrl" />
+    </div>
+
+    <div>
+      <label>Đánh giá</label>
+      <input type="text" [(ngModel)]="model.rating" name="rating" />
+    </div>
+
+    <div>
+      <label>Ngày phát hành</label>
+      <input type="date" [(ngModel)]="model.releaseDate" name="releaseDate" />
+    </div>
+
+    <button type="submit">{{ isEditing ? 'Cập nhật' : 'Thêm' }}</button>
+    <button type="button" (click)="cancelEdit()" *ngIf="isEditing">Hủy</button>
+  </form>
+
+  <hr />
+<div class="search-sort">
+    <input
+      type="text"
+      placeholder="Tìm kiếm theo tên..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearchChange()"
+      class="search-input"
+    />
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th (click)="onSort('id')">ID</th>
+        <th (click)="onSort('name')">Tên</th>
+        <th (click)="onSort('price')">Giá</th>
+        <th>Hình ảnh</th>
+        <th (click)="onSort('rating')">Đánh giá</th>
+        <th (click)="onSort('releaseDate')">Ngày phát hành</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of filteredProducts">
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.price | number }}</td>
+        <td><img [src]="p.imageUrl" alt="{{ p.name }}" width="50" /></td>
+        <td>{{ p.rating }}</td>
+        <td>{{ p.releaseDate }}</td>
+        <td >
+          <button class="mx-1 bg-white border border-black text-black" (click)="editProduct(p)">Sửa</button>
+          <button (click)="deleteProduct(p.id)">Xóa</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

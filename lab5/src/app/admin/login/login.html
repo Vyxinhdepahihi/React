@@ -1,0 +1,21 @@
+<!-- 📄 src/app/admin/login/login.component.html -->
+<form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+  <div class="form-group">
+    <label>Tài khoản</label>
+    <input type="email" class="form-control"
+           [(ngModel)]="userData.tenDN" name="user"
+           required minlength="6" #user="ngModel">
+    <button (click)="suggest()" class="btn btn-secondary">Gợi ý tên</button>
+    <div *ngIf="user.invalid && (user.dirty || user.touched)" class="text-danger">
+      Email không hợp lệ.
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Mật khẩu</label>
+    <input type="password" class="form-control"
+           [(ngModel)]="userData.matKhau" name="pass" required>
+  </div>
+
+  <button class="btn btn-primary" [disabled]="!loginForm.valid">Đăng nhập</button>
+</form>

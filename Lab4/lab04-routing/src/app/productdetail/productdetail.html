@@ -1,0 +1,24 @@
+<div class="card mt-4" *ngIf="product">
+  <div class="card-header">
+    <h5>{{ product.productName }}</h5>
+  </div>
+  <div class="card-body row">
+    <div class="col-md-6">
+      <p><strong>Code:</strong> {{ product.productCode }}</p>
+      <p><strong>Description:</strong> {{ product.description }}</p>
+      <p><strong>Available:</strong> {{ product.releaseDate }}</p>
+      <p><strong>Price:</strong> {{ product.price | currency:'USD' }}</p>
+<p><strong>Rating:</strong> 
+  <app-star *ngIf="product" [rating]="product.starRating"></app-star>
+</p>
+    </div>
+    <div class="col-md-6 text-center">
+      <img [src]="product?.imageUrl" width="200" [title]="product?.productName" class="rounded" />
+    </div>
+  </div>
+  <div class="card-footer text-end">
+    <button class="btn btn-secondary" (click)="onBack()">
+      <i class="fa fa-arrow-left"></i> Back
+    </button>
+  </div>
+</div>
